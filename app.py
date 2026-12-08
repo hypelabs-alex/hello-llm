@@ -4,7 +4,6 @@ from google import genai
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 st.title("Hello LLM")
-prompt = st.text_input("Ask something")
 with st.form("ask"):
     prompt = st.text_input("Ask something")
     submitted = st.form_submit_button("Submit")
