@@ -5,7 +5,10 @@ client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
 st.title("Hello LLM")
 prompt = st.text_input("Ask something")
-if st.button("Submit") and prompt:
+with st.form("ask"):
+    prompt = st.text_input("Ask something")
+    submitted = st.form_submit_button("Submit")
+if submitted and prompt:
     try:
         resp = client.models.generate_content(
             model="gemini-3.5-flash-lite", contents=prompt)
