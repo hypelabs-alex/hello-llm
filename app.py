@@ -3,7 +3,7 @@ from google import genai
 
 client = genai.Client(api_key=st.secrets["GEMINI_API_KEY"])
 
-MODELS = ["gemini-3.5-flash-lite", "second-model-name"]
+MODELS = ["gemini-3.5-flash-lite"]
 
 def generate(prompt):
     last_err = None
